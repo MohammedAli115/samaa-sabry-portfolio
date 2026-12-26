@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Samaa Sabry - Graphic Designer</title>
+<meta name="description" content="Samaa Sabry, graphic designer in Cairo. Visual identity, brand, packaging, social media and print design. Portfolio of selected work.">
+<meta name="theme-color" content="#f4eee3">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Samaa Sabry - Graphic Designer">
+<meta property="og:description" content="Visual identity, brand, packaging and social media design. Selected work by Samaa Sabry.">
+<meta property="og:locale" content="en">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f4eee3'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='40' text-anchor='middle' fill='%23c98f92'%3ES%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --paper:#f4eee3; --ink:#2b2622; --muted:#6f6660; --pink:#c98f92; --pink-soft:#e9c4c4;
+  --line:#d9cfc0; --serif:'Iowan Old Style','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;
+  --sans:'Helvetica Neue',Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;overflow-x:hidden; background:var(--paper) url('paper.jpg') center/cover fixed no-repeat;
+  color:var(--ink); font:16px/1.65 var(--sans);
+}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;letter-spacing:-.01em}
+a{color:inherit}
+.label{font:600 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.rule{height:1px;background:var(--line);border:0;margin:0}
+
+header.top{display:flex;justify-content:space-between;align-items:baseline;padding:26px 0 0}
+.brand{font:600 13px/1.1 var(--sans);letter-spacing:.28em;text-transform:uppercase}
+.brand small{display:block;font-size:9px;letter-spacing:.3em;color:var(--muted);margin-top:5px}
+nav{display:flex;gap:18px}
+nav a{font:600 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;text-decoration:none;color:var(--muted)}
+nav a:hover{color:var(--pink)}
+
+.hero{padding:64px 0 40px;position:relative}
+.hero .eyebrow{margin:0 0 18px}
+.hero h1{font-size:clamp(3.4rem,13vw,8.5rem);line-height:.92}
+.hero .script{font-family:var(--serif);font-style:italic;font-size:clamp(1.4rem,5vw,2.6rem);color:var(--pink);margin:.2em 0 .5em}
+.hero .tag{margin:0;color:var(--muted);max-width:34ch}
+.hero .tag .ar{display:block;direction:rtl;font-size:1.05em;color:var(--ink);margin-top:.35em}
+.portfolio-word{
+  font-family:var(--serif);font-size:clamp(2.2rem,12.2vw,11rem);line-height:.85;letter-spacing:0;
+  color:transparent;-webkit-text-stroke:1.5px var(--pink-soft);margin:.15em 0 -.12em;user-select:none;
+}
+
+section{padding:56px 0}
+h2{font-size:clamp(2rem,6vw,3.2rem);line-height:1.05;margin-bottom:.5em}
+.about p{max-width:62ch}
+.about p+p{margin-top:1em}
+.pull{font-family:var(--serif);font-style:italic;color:var(--ink);border-left:2px solid var(--pink-soft);padding-left:18px;margin:1.4em 0}
+
+.edu{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:8px}
+.edu .year{font:600 11px/1 var(--sans);letter-spacing:.22em;color:var(--pink)}
+.edu h3{font-size:1.35rem;margin:.35em 0 .2em}
+.edu p{margin:0;color:var(--muted);font-size:.95rem}
+
+.skills{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:8px}
+.skills h3{font-size:1.15rem;margin-bottom:.3em}
+.skills p{margin:0;color:var(--muted);font-size:.95rem}
+.note{margin-top:26px;font-size:.95rem;color:var(--muted)}
+
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0;padding:0;list-style:none}
+.chips li{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+
+.gallery{display:grid;gap:38px 26px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-top:28px}
+.card{padding:0}
+.card figure{margin:0;background:#fff;padding:8px;box-shadow:0 1px 2px rgba(43,38,34,.08)}
+.card figure img{display:block;width:100%;height:auto}
+.cap{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:12px}
+.cap .num{font:600 10px/1 var(--sans);letter-spacing:.2em;color:var(--pink)}
+.cap h3{font-size:1.25rem}
+.cap .type{margin-left:auto;font:600 10px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.desc{color:var(--muted);font-size:.9rem;margin:.5em 0 0;max-width:52ch}
+
+.quote{font-family:var(--serif);font-size:clamp(1.15rem,3vw,1.6rem);line-height:1.45;max-width:34ch;margin:0}
+.contact{display:grid;gap:26px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));align-items:start;margin-top:26px}
+.contact a{text-decoration:none;border-bottom:1px solid var(--pink-soft);padding-bottom:2px}
+.contact a:hover{color:var(--pink)}
+.contact .item{margin:0 0 14px}
+.contact .item span{display:block}
+.contact .item .label{margin-bottom:6px}
+
+footer{padding:40px 0 60px;color:var(--muted);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase}
+@media (max-width:560px){
+  body{background-attachment:scroll}
+  header.top{flex-direction:column;gap:16px}
+  .hero{padding-top:40px}
+  .cap .type{margin-left:0;width:100%}
+  section{padding:40px 0}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand">Sam Designs<small>Estd 2025</small></div>
+    <nav>
+      <a href="#about">About</a><a href="#work">Work</a><a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <p class="label eyebrow">Creative designer &middot; Visual identity &middot; Brand</p>
+    <h1>Samaa Sabry</h1>
+    <p class="script">visual &middot; brand</p>
+    <p class="tag">Design your brand.<span class="ar" lang="ar">صمم هويتك.. وأحكي قصتك</span></p>
+    <div class="portfolio-word" aria-hidden="true">PORTFOLIO</div>
+  </div>
+
+  <hr class="rule">
+
+  <section id="about" class="about">
+    <h2>About me</h2>
+    <p>Hello, I&rsquo;m Samaa Sabry. Since childhood, I&rsquo;ve seen the world through colors and lines, finding beauty in the smallest details. Though my journey began in science labs studying cells and genes, my true passion was always design, where precision meets art.</p>
+    <p>As a niqabi woman, I faced rejection and many closed doors, until one sentence changed my path:</p>
+    <p class="pull">&ldquo;What you master most and accomplish quickly&hellip; is the source of your passion and livelihood.&rdquo;</p>
+    <p>From that moment, design became more than a hobby. It became my message. Today, I turn every dream into a visual identity that inspires, known by its unique touch, telling the world that behind it is a niqabi designer who made her niqab her identity, her art her message, and her designs an unforgettable mark.</p>
+  </section>
+
+  <hr class="rule">
+
+  <section id="education">
+    <h2>Education background</h2>
+    <div class="edu">
+      <div><span class="year">2020</span><h3>Ain Shams University</h3><p>Biotechnology English program, Ain Shams University.</p></div>
+      <div><span class="year">2020&ndash;2021</span><h3>Cairo University</h3><p>Pre-MSc. Immunology, Science, Cairo University.</p></div>
+      <div><span class="year">2025</span><h3>NTI</h3><p>Trained in Graphic Design at NTI.</p></div>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <section id="skills">
+    <h2>Personal skills</h2>
+    <div class="skills">
+      <div><h3>Photoshop</h3><p>Trained in Adobe Photoshop, developing strong skills in social media design.</p></div>
+      <div><h3>Illustrator</h3><p>Learned Adobe Illustrator, mastering vector art and creative design techniques.</p></div>
+      <div><h3>InDesign</h3><p>Layout and print work: company profiles, catalogs and brochures.</p></div>
+    </div>
+    <p class="note">Certified graphic designer from NTI.</p>
+  </section>
+
+  <hr class="rule">
+
+  <section id="work">
+    <h2>Selected work</h2>
+    <ul class="chips">
+      <li>Brand identity</li><li>Logo</li><li>Re-branding</li><li>Packaging</li><li>Social media</li><li>Catalogs</li><li>Company profiles</li>
+    </ul>
+    <div class="gallery">
+      <article class="card" id="dermasia">
+        <figure><img src="dermasia-1.jpg" width="1100" height="733" alt="Dermasia - Visual identity" loading="lazy" decoding="async"></figure>
+        <div class="cap">
+          <span class="num">01</span>
+          <h3>Dermasia</h3>
+          <span class="type">Visual identity</span>
+        </div>
+        
+      </article>
+      <article class="card" id="nawaem">
+        <figure><img src="nawaem-1.jpg" width="1100" height="777" alt="Nawaem Biscuits - Re-branding" loading="lazy" decoding="async"></figure>
+        <div class="cap">
+          <span class="num">02</span>
+          <h3>Nawaem Biscuits</h3>
+          <span class="type">Re-branding</span>
+        </div>
+        <p class="desc">Worked on the re-branding project of Nawaem Biscuits, giving the brand a modern and fresh look. The project included redesigning the logo, choosing a new color palette, and creating updated packaging and visual identity that reflect the brand&#x27;s values and appeal to its target audience.</p>
+      </article>
+      <article class="card" id="kuve">
+        <figure><img src="kuve-1.jpg" width="1100" height="611" alt="Kuve - Visual identity" loading="lazy" decoding="async"></figure>
+        <div class="cap">
+          <span class="num">03</span>
+          <h3>Kuve</h3>
+          <span class="type">Visual identity</span>
+        </div>
+        
+      </article>
+      <article class="card" id="sadeem">
+        <figure><img src="sadeem-1.jpg" width="458" height="640" alt="Sadeem - Company profile" loading="lazy" decoding="async"></figure>
+        <div class="cap">
+          <span class="num">04</span>
+          <h3>Sadeem</h3>
+          <span class="type">Company profile</span>
+        </div>
+        
+      </article>
+      <article class="card" id="creative">
+        <figure><img src="creative-1.jpg" width="800" height="533" alt="Creative Company - Visual identity" loading="lazy" decoding="async"></figure>
+        <div class="cap">
+          <span class="num">05</span>
+          <h3>Creative Company</h3>
+          <span class="type">Visual identity</span>
+        </div>
+        <p class="desc">Designed the complete visual identity for Creative Company, including logo, color palette, typography, and branding elements.</p>
+      </article>
+      <article class="card" id="flyer">
+        <figure><img src="flyer-1.jpg" width="570" height="800" alt="Company flyer - Flyer" loading="lazy" decoding="async"></figure>
+        <div class="cap">
+          <span class="num">06</span>
+          <h3>Company flyer</h3>
+          <span class="type">Flyer</span>
+        </div>
+        
+      </article>
+      <article class="card" id="brochure">
+        <figure><img src="brochure-1.jpg" width="960" height="681" alt="Company brochure - Brochure" loading="lazy" decoding="async"></figure>
+        <div class="cap">
+          <span class="num">07</span>
+          <h3>Company brochure</h3>
+          <span class="type">Brochure</span>
+        </div>
+        
+      </article>
+      <article class="card" id="biryani">
+        <figure><img src="biryani-1.jpg" width="1100" height="858" alt="Biryani - Social media design" loading="lazy" decoding="async"></figure>
+        <div class="cap">
+          <span class="num">08</span>
+          <h3>Biryani</h3>
+          <span class="type">Social media design</span>
+        </div>
+        <p class="desc">Designed various social media posts and visuals.</p>
+      </article>
+      <article class="card" id="food-design">
+        <figure><img src="food-design-1.jpg" width="589" height="833" alt="Food design - Social media design" loading="lazy" decoding="async"></figure>
+        <div class="cap">
+          <span class="num">09</span>
+          <h3>Food design</h3>
+          <span class="type">Social media design</span>
+        </div>
+        <p class="desc">Designed various social media posts and visuals.</p>
+      </article>
+      <article class="card" id="menu">
+        <figure><img src="menu-1.jpg" width="1100" height="734" alt="Menu design - Social media design" loading="lazy" decoding="async"></figure>
+        <div class="cap">
+          <span class="num">10</span>
+          <h3>Menu design</h3>
+          <span class="type">Social media design</span>
+        </div>
+        <p class="desc">Designed various social media posts and visuals.</p>
+      </article>
+      <article class="card" id="social">
+        <figure><img src="social-1.jpg" width="658" height="552" alt="Social media set - Social media design" loading="lazy" decoding="async"></figure>
+        <div class="cap">
+          <span class="num">11</span>
+          <h3>Social media set</h3>
+          <span class="type">Social media design</span>
+        </div>
+        <p class="desc">Designed various social media posts and visuals.</p>
+      </article>
+      <article class="card" id="food-design-2">
+        <figure><img src="food-design-2-1.jpg" width="1100" height="660" alt="Food design - Social media design" loading="lazy" decoding="async"></figure>
+        <div class="cap">
+          <span class="num">12</span>
+          <h3>Food design</h3>
+          <span class="type">Social media design</span>
+        </div>
+        <p class="desc">Designed various social media posts and visuals.</p>
+      </article>
+      <article class="card" id="genoera">
+        <figure><img src="genoera-1.jpg" width="495" height="1100" alt="GenoEra - Social media design" loading="lazy" decoding="async"></figure>
+        <div class="cap">
+          <span class="num">13</span>
+          <h3>GenoEra</h3>
+          <span class="type">Social media design</span>
+        </div>
+        
+      </article>
+      <article class="card" id="burger">
+        <figure><img src="burger-1.jpg" width="1100" height="1100" alt="Burger - Social media design" loading="lazy" decoding="async"></figure>
+        <div class="cap">
+          <span class="num">14</span>
+          <h3>Burger</h3>
+          <span class="type">Social media design</span>
+        </div>
+        <p class="desc">Designed various social media posts and visuals.</p>
+      </article>
+      <article class="card" id="bizza">
+        <figure><img src="bizza-1.jpg" width="1024" height="1024" alt="Bizza - Social media design" loading="lazy" decoding="async"></figure>
+        <div class="cap">
+          <span class="num">15</span>
+          <h3>Bizza</h3>
+          <span class="type">Social media design</span>
+        </div>
+        <p class="desc">Designed various social media posts and visuals.</p>
+      </article>
+      <article class="card" id="tamariy">
+        <figure><img src="tamariy-1.jpg" width="495" height="1100" alt="Tamariy - Logo design" loading="lazy" decoding="async"></figure>
+        <div class="cap">
+          <span class="num">16</span>
+          <h3>Tamariy</h3>
+          <span class="type">Logo design</span>
+        </div>
+        
+      </article>
+      <article class="card" id="nanofab-product">
+        <figure><img src="nanofab-product-1.jpg" width="495" height="1100" alt="NanoFab - Product profile" loading="lazy" decoding="async"></figure>
+        <div class="cap">
+          <span class="num">17</span>
+          <h3>NanoFab</h3>
+          <span class="type">Product profile</span>
+        </div>
+        
+      </article>
+      <article class="card" id="nanofab-brochure">
+        <figure><img src="nanofab-brochure-1.jpg" width="1100" height="825" alt="NanoFab - Brochure" loading="lazy" decoding="async"></figure>
+        <div class="cap">
+          <span class="num">18</span>
+          <h3>NanoFab</h3>
+          <span class="type">Brochure</span>
+        </div>
+        
+      </article>
+      <article class="card" id="dimora">
+        <figure><img src="dimora-1.jpg" width="648" height="810" alt="Dimora - Brochure" loading="lazy" decoding="async"></figure>
+        <div class="cap">
+          <span class="num">19</span>
+          <h3>Dimora</h3>
+          <span class="type">Brochure</span>
+        </div>
+        
+      </article>
+      <article class="card" id="juba">
+        <figure><img src="juba-1.jpg" width="432" height="540" alt="Juba - Brochure" loading="lazy" decoding="async"></figure>
+        <div class="cap">
+          <span class="num">20</span>
+          <h3>Juba</h3>
+          <span class="type">Brochure</span>
+        </div>
+        
+      </article>
+      <article class="card" id="brochure-2">
+        <figure><img src="brochure-2-1.jpg" width="652" height="1100" alt="Brochure - Brochure" loading="lazy" decoding="async"></figure>
+        <div class="cap">
+          <span class="num">21</span>
+          <h3>Brochure</h3>
+          <span class="type">Brochure</span>
+        </div>
+        
+      </article>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <section id="contact">
+    <h2>Let your visuals tell a story</h2>
+    <p class="quote">&ldquo;Every design has a story, and behind every work I create is a unique message and a signature like no other. As someone who always strives for the top, my passion goes beyond mastering software; it extends to continuous learning and integrating new skills to create a cohesive visual art. I don&rsquo;t just design, I build a vision, and I strive to make every project a stepping stone toward an ambition with no limits.&rdquo;</p>
+    <div class="contact">
+      <div>
+        <p class="item"><span class="label">Email</span><a href="mailto:samaa.sabrydesigns@gmail.com">samaa.sabrydesigns@gmail.com</a></p>
+        <p class="item"><span class="label">Phone / WhatsApp</span><a href="tel:+201036945721">0103 694 5721</a></p>
+      </div>
+      <div>
+        <p class="item"><span class="label">Instagram</span><a href="https://www.instagram.com/samaa_sabrydesigns/">@samaa_sabrydesigns</a></p>
+        <p class="item"><span class="label">Behance</span><a href="https://www.behance.net/samaa_sabrydesigns">samaa_sabrydesigns</a></p>
+      </div>
+    </div>
+  </section>
+
+  <footer>Sam Designs &middot; Graphic designer &middot; Cairo</footer>
+</div>
+</body>
+</html>
