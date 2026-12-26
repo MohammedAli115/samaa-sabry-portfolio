@@ -219,29 +219,21 @@ main{position:relative;z-index:1;max-width:1300px;margin:0 auto;padding:clamp(24
 .hero .sheet{padding:0}
 .poster{position:relative;overflow:hidden;border-radius:2px}
 .poster img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
-.hero-card{
-  position:absolute;left:clamp(16px,4vw,56px);bottom:clamp(-140px,-9.6vw,-116px);
-  width:min(430px,78%);
-  background:var(--mount);
-  padding:clamp(18px,2.4vw,30px) clamp(18px,2.6vw,34px) clamp(20px,2.6vw,32px);
-  box-shadow:0 1px 1px rgba(58,44,34,.1),0 18px 34px -22px rgba(58,44,34,.6);
-  transform:rotate(-1.4deg);
-  z-index:2;
-}
-.hero-card::before{
-  content:"";position:absolute;top:-11px;left:50%;width:88px;height:22px;margin-left:-44px;
-  background:rgba(207,148,155,.24);
-  border-left:1px solid rgba(207,148,155,.22);border-right:1px solid rgba(207,148,155,.22);
-  transform:rotate(-2.5deg);
+/* the copy sits under the poster in normal flow, on the sheet's own paper */
+.hero-copy{
+  display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);
+  gap:clamp(22px,3.6vw,58px);align-items:end;
+  padding:clamp(28px,3.8vw,50px) clamp(20px,4.2vw,58px) clamp(28px,3.4vw,44px);
+  border-top:1px solid var(--line-soft);
 }
 .hero-kicker{
-  margin:0 0 9px;font:600 9px/1 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--rose-deep);
+  margin:0 0 10px;font:600 9px/1 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--rose-deep);
 }
-.hero-card h1{font-size:clamp(1.6rem,2.9vw,2.3rem);letter-spacing:-.018em}
-.hero-card .tick{display:block;width:30px;height:2px;background:var(--rose);margin-bottom:14px}
-.hero-card p.line{
-  font-family:var(--serif);font-size:clamp(.98rem,1.35vw,1.12rem);line-height:1.5;
-  color:var(--ink-soft);margin:10px 0 20px;
+.hero-copy h1{font-size:clamp(2rem,4.3vw,3.3rem);line-height:1;letter-spacing:-.02em}
+.hero-copy .tick{display:block;width:34px;height:2px;background:var(--rose);margin-bottom:16px}
+.hero-copy p.line{
+  font-family:var(--serif);font-size:clamp(1rem,1.4vw,1.18rem);line-height:1.5;
+  color:var(--ink-soft);margin:0 0 22px;max-width:34ch;
 }
 .btn{
   display:inline-flex;align-items:center;gap:10px;
@@ -253,7 +245,7 @@ main{position:relative;z-index:1;max-width:1300px;margin:0 auto;padding:clamp(24
 .btn svg{transition:transform .35s var(--ease)}
 .btn:hover,.btn:focus-visible{background:var(--rose-deep);transform:translateY(-2px)}
 .btn:hover svg{transform:translateY(3px)}
-.hero-pad{height:clamp(120px,10.5vw,176px);display:flex;align-items:flex-end;justify-content:flex-end;padding:0 clamp(10px,2.4vw,26px) 20px}
+.hero-cue{margin-left:auto;align-self:center}
 .hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin:0}
 .hero-alt{
   font:600 10px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);
@@ -470,13 +462,13 @@ main{position:relative;z-index:1;max-width:1300px;margin:0 auto;padding:clamp(24
     animation:posterDrift linear both;animation-timeline:scroll(root block);
     animation-range:0 820px;
   }
-  .hero-card{
-    animation:cardDrift linear both;animation-timeline:scroll(root block);
-    animation-range:0 820px;
+  .hero-copy{
+    animation:copyDrift linear both;animation-timeline:scroll(root block);
+    animation-range:0 620px;
   }
   @keyframes navProg{to{transform:scaleX(1)}}
   @keyframes posterDrift{to{transform:scale(1.055) translateY(-1.2%)}}
-  @keyframes cardDrift{to{transform:translateY(26px) rotate(-1.4deg)}}
+  @keyframes copyDrift{to{transform:translateY(16px)}}
 }
 
 /* ---------- responsive ---------- */
@@ -504,11 +496,9 @@ main{position:relative;z-index:1;max-width:1300px;margin:0 auto;padding:clamp(24
   .nav-toggle{display:block}
   .grid{columns:1}
   .hero{--rot:-.35deg}
-  .hero-card{
-    position:relative;left:auto;bottom:auto;width:auto;
-    margin:-34px 12px 0;transform:rotate(-1deg);
-  }
-  .hero-pad{display:none}
+  .hero-copy{grid-template-columns:1fr;gap:20px;padding:24px 20px 26px}
+  .hero-copy p.line{max-width:40ch;margin-bottom:18px}
+  .hero-cue{display:none}
   .sheet{padding:22px 20px}
   /* on a phone a rotated sheet would swing its corners off the screen, so the
      stack is offset sideways instead and only breathes by a fraction of a degree */
@@ -535,12 +525,12 @@ main{position:relative;z-index:1;max-width:1300px;margin:0 auto;padding:clamp(24
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .intro{display:none}
-  .nav::after,.hero .poster img,.hero-card{animation:none}
+  .nav::after,.hero .poster img,.hero-copy{animation:none}
   .card figcaption::before{transform:none;transition:none}
   .js [data-rise],.js .card[data-rise],.js .tab{opacity:1;transform:none;transition:none}
   .js .card figure{clip-path:none;transition:none}
   .js .card img,.js .card.is-in img{transform:none}
-  .sheet::before,.sheet::after,.card,.hero-card,.tab{transform:none;transition:none}
+  .sheet::before,.sheet::after,.card,.hero-copy,.tab{transform:none;transition:none}
   .card:hover img,.btn:hover,.cue svg{transform:none;animation:none}
 }
 </style>
@@ -582,24 +572,26 @@ main{position:relative;z-index:1;max-width:1300px;margin:0 auto;padding:clamp(24
       <div class="poster" data-rise>
         <img src="cover.jpg" srcset="cover-900.jpg 880w, cover.jpg 1920w" sizes="(max-width:760px) 96vw, 1140px" width="1920" height="1080" alt="Samaa Sabry, graphic designer — cover of the portfolio: her photograph, the words Graphic Designer, Visual, Brand and PORTFOLIO" fetchpriority="high" decoding="async">
       </div>
-      <div class="hero-card" data-rise style="--d:120ms">
-        <span class="tick" aria-hidden="true"></span>
-        <p class="hero-kicker">Strategic graphic designer</p>
-        <h1>Samaa Sabry</h1>
-        <p class="line">Identities, packaging and print, drawn by hand and built to hold together.</p>
-        <p class="hero-cta">
-          <a class="btn" href="#projects">See the work
-            <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v9M2.2 6.4 6 10.2l3.8-3.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-          <a class="hero-alt" href="#contact">or write to me</a>
-        </p>
-        <p class="hero-meta">Selected work &middot; 21 projects</p>
+      <div class="hero-copy" data-rise style="--d:120ms">
+        <div class="hero-head">
+          <span class="tick" aria-hidden="true"></span>
+          <p class="hero-kicker">Strategic graphic designer</p>
+          <h1>Samaa Sabry</h1>
+          <p class="hero-meta">Selected work &middot; 21 projects</p>
+        </div>
+        <div class="hero-body">
+          <p class="line">Identities, packaging and print, drawn by hand and built to hold together.</p>
+          <p class="hero-cta">
+            <a class="btn" href="#projects">See the work
+              <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v9M2.2 6.4 6 10.2l3.8-3.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="hero-alt" href="#contact">or write to me</a>
+            <a class="cue hero-cue" href="#about" aria-label="Scroll to About me">Scroll
+              <svg width="11" height="13" viewBox="0 0 12 14" aria-hidden="true"><path d="M6 1v10M1.8 7.2 6 11.4l4.2-4.2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </p>
+        </div>
       </div>
-    </div>
-    <div class="hero-pad">
-      <a class="cue" href="#about" aria-label="Scroll to About me">Scroll
-        <svg width="11" height="13" viewBox="0 0 12 14" aria-hidden="true"><path d="M6 1v10M1.8 7.2 6 11.4l4.2-4.2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
     </div>
   </section>
 
