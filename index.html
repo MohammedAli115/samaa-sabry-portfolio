@@ -268,6 +268,26 @@ main{position:relative;z-index:1;max-width:1300px;margin:0 auto;padding:clamp(24
 .rule{height:1px;background:var(--line);border:0;margin:clamp(24px,3vw,38px) 0}
 .small{font:600 10px/1.6 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-faint)}
 
+/* a cut sheet of its own: paper, a hair crooked, lifted off the page */
+.slip{
+  position:relative;isolation:isolate;border-radius:2px;
+  transform:rotate(var(--tilt,0deg)) translateY(var(--lift,0px));
+  transition:transform .5s var(--ease);
+}
+.slip::before,.slip::after{content:"";position:absolute;pointer-events:none;border-radius:2px}
+.slip::before{ /* the cut sheet itself */
+  inset:0;z-index:-2;background:var(--mount);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 1px 2px rgba(58,44,34,.12),0 14px 22px -14px rgba(58,44,34,.42);
+  transition:box-shadow .5s var(--ease);
+}
+.slip::after{ /* a second sheet under it, peeking out */
+  inset:9px 7px -7px 7px;z-index:-3;background:var(--paper-under);
+  box-shadow:0 3px 7px -3px rgba(58,44,34,.34);
+  transform:rotate(calc(var(--tilt,0deg) * -1.9)) translateY(2px);
+}
+.slip:hover{transform:rotate(0deg) translateY(-6px)}
+.slip:hover::before{box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 2px 3px rgba(58,44,34,.1),0 26px 34px -20px rgba(58,44,34,.5)}
+
 /* ---------- about ---------- */
 .about{--rot:.3deg}
 .about .sheet{margin:0 3% 0 0}
@@ -279,8 +299,11 @@ main{position:relative;z-index:1;max-width:1300px;margin:0 auto;padding:clamp(24
   font-family:var(--serif);font-size:clamp(1.05rem,1.7vw,1.3rem);line-height:1.45;color:var(--ink);
   border-left:2px solid var(--rose);padding:2px 0 2px 18px;margin:22px 0;max-width:40ch;
 }
-.bg-list{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
-.bg-list li{display:grid;grid-template-columns:74px 1fr;gap:14px;padding:13px 0;border-bottom:1px solid var(--line-soft)}
+.bg-list{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.bg-list li{display:grid;grid-template-columns:74px 1fr;gap:14px;padding:12px 14px 13px}
+.bg-list li:nth-child(3n+1){--tilt:-.5deg;--lift:-1px}
+.bg-list li:nth-child(3n+2){--tilt:.4deg;--lift:-3px}
+.bg-list li:nth-child(3n+3){--tilt:-.32deg;--lift:0px}
 .bg-list .y{font:600 9.5px/1.7 var(--sans);letter-spacing:.16em;color:var(--rose-deep);padding-top:2px}
 .bg-list h3{font-size:1rem;margin-bottom:2px}
 .bg-list p{font-size:.86rem;color:var(--ink-soft);line-height:1.5}
@@ -299,8 +322,17 @@ main{position:relative;z-index:1;max-width:1300px;margin:0 auto;padding:clamp(24
 }
 .jump svg{transition:transform .3s var(--ease)}
 .jump:hover svg{transform:translateY(3px)}
-.svc-list{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(20px,3vw,44px);margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
-.svc-list li{padding:16px 0 17px;border-bottom:1px solid var(--line-soft)}
+.svc-list{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,1.7vw,22px);margin:0;padding:0;list-style:none}
+.svc-list li{padding:clamp(15px,1.7vw,19px) clamp(16px,1.8vw,22px) clamp(16px,1.9vw,22px)}
+.svc-list li:nth-child(4n+1){--tilt:-.5deg;--lift:-1px}
+.svc-list li:nth-child(4n+2){--tilt:.44deg;--lift:-4px}
+.svc-list li:nth-child(4n+3){--tilt:.36deg;--lift:0px}
+.svc-list li:nth-child(4n+4){--tilt:-.42deg;--lift:-3px}
+.svc-list li:last-child{grid-column:1/-1}
+@media (min-width:761px){
+  .svc-list li:last-child{display:flex;align-items:baseline;justify-content:space-between;gap:clamp(18px,3vw,44px)}
+  .svc-list li:last-child p{margin-top:0;max-width:56ch}
+}
 .svc-list h3{font-size:1.06rem;display:flex;align-items:baseline;gap:9px}
 .svc-list h3 em{font:400 9.5px/1 var(--sans);letter-spacing:.14em;color:var(--rose-deep);font-style:normal}
 .svc-list p{font-size:.85rem;color:var(--ink-soft);margin-top:5px;line-height:1.55;max-width:34ch}
@@ -372,7 +404,10 @@ main{position:relative;z-index:1;max-width:1300px;margin:0 auto;padding:clamp(24
   word-break:break-word;transition:color .3s var(--ease),border-color .3s var(--ease);
 }
 .mail:hover{color:var(--rose-deep);border-color:var(--rose-deep)}
-.contact dl{margin:22px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:18px 22px}
+.contact dl{margin:22px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.contact dl > div{padding:13px 15px 15px}
+.contact dl > div:nth-child(odd){--tilt:-.45deg;--lift:-1px}
+.contact dl > div:nth-child(even){--tilt:.4deg;--lift:-3px}
 .contact dt{font:600 9px/1.6 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:5px}
 .contact dd{margin:0;font-size:.95rem}
 .contact dd a{text-decoration:none;border-bottom:1px solid var(--line)}
@@ -434,6 +469,9 @@ main{position:relative;z-index:1;max-width:1300px;margin:0 auto;padding:clamp(24
 .js .card[data-rise]{opacity:0;transform:translate3d(0,34px,0) rotate(calc(var(--tilt,0deg) * 2))}
 .js .card[data-rise].is-in{opacity:1;transform:rotate(var(--tilt,0deg))}
 .js .card[data-rise].is-in:hover{transform:rotate(0deg) translateY(-6px)}
+.js .slip[data-rise]{opacity:0;transform:translate3d(0,26px,0) rotate(calc(var(--tilt,0deg) * 2.2))}
+.js .slip[data-rise].is-in{opacity:1;transform:rotate(var(--tilt,0deg)) translateY(var(--lift,0px))}
+.js .slip[data-rise].is-in:hover{transform:rotate(0deg) translateY(-5px)}
 /* section tabs slide in from the left */
 .js .tab{opacity:0;transform:rotate(-1.1deg) translate3d(-14px,7px,0)}
 .js .tab.is-in{
@@ -609,9 +647,9 @@ main{position:relative;z-index:1;max-width:1300px;margin:0 auto;padding:clamp(24
         <div class="side" data-rise style="--d:120ms">
           <h3 class="h3 small">Background</h3>
           <ul class="bg-list">
-            <li><span class="y">2020</span><div><h3>Ain Shams University</h3><p>Biotechnology, English programme.</p></div></li>
-            <li><span class="y">2020&ndash;21</span><div><h3>Cairo University</h3><p>Pre-MSc, Immunology.</p></div></li>
-            <li><span class="y">2025</span><div><h3>NTI</h3><p>Graphic design training, certified.</p></div></li>
+            <li class="slip"><span class="y">2020</span><div><h3>Ain Shams University</h3><p>Biotechnology, English programme.</p></div></li>
+            <li class="slip"><span class="y">2020&ndash;21</span><div><h3>Cairo University</h3><p>Pre-MSc, Immunology.</p></div></li>
+            <li class="slip"><span class="y">2025</span><div><h3>NTI</h3><p>Graphic design training, certified.</p></div></li>
           </ul>
           <h3 class="h3 small" style="margin-top:26px">Tools</h3>
           <p style="font-size:.9rem;color:var(--ink-soft)">Photoshop &middot; Illustrator &middot; InDesign</p>
@@ -634,13 +672,13 @@ main{position:relative;z-index:1;max-width:1300px;margin:0 auto;padding:clamp(24
           </a></p>
         </div>
         <ul class="svc-list" data-rise style="--d:100ms">
-          <li><h3>Brand identity <em>01</em></h3><p>The mark, the palette, the type, and the rules that hold them together across print and screen.</p></li>
-          <li><h3>Logo <em>02</em></h3><p>One mark, drawn for the name it carries and the place it will be seen.</p></li>
-          <li><h3>Re-branding <em>03</em></h3><p>An existing identity taken apart and rebuilt without losing what people recognise.</p></li>
-          <li><h3>Packaging <em>04</em></h3><p>Boxes, packets and labels, drawn to read in a hand or on a shelf.</p></li>
-          <li><h3>Social media <em>05</em></h3><p>Post sets and campaign visuals that hold together as a feed, not one by one.</p></li>
-          <li><h3>Catalogs <em>06</em></h3><p>Product and menu layouts, set page by page for print.</p></li>
-          <li><h3>Company profiles <em>07</em></h3><p>The story of a company, made into a document worth keeping.</p></li>
+          <li class="slip"><h3>Brand identity <em>01</em></h3><p>The mark, the palette, the type, and the rules that hold them together across print and screen.</p></li>
+          <li class="slip"><h3>Logo <em>02</em></h3><p>One mark, drawn for the name it carries and the place it will be seen.</p></li>
+          <li class="slip"><h3>Re-branding <em>03</em></h3><p>An existing identity taken apart and rebuilt without losing what people recognise.</p></li>
+          <li class="slip"><h3>Packaging <em>04</em></h3><p>Boxes, packets and labels, drawn to read in a hand or on a shelf.</p></li>
+          <li class="slip"><h3>Social media <em>05</em></h3><p>Post sets and campaign visuals that hold together as a feed, not one by one.</p></li>
+          <li class="slip"><h3>Catalogs <em>06</em></h3><p>Product and menu layouts, set page by page for print.</p></li>
+          <li class="slip"><h3>Company profiles <em>07</em></h3><p>The story of a company, made into a document worth keeping.</p></li>
         </ul>
       </div>
     </div>
@@ -788,8 +826,8 @@ main{position:relative;z-index:1;max-width:1300px;margin:0 auto;padding:clamp(24
           <p class="lede">A new identity, a re-brand, a box, a profile. Write to me and tell me what it is.</p>
           <p style="margin-top:22px"><a class="mail" href="mailto:samaa.sabrydesigns@gmail.com">samaa.sabrydesigns@gmail.com</a></p>
           <dl>
-            <div><dt>Phone</dt><dd><a href="tel:+201036945721">0103 694 5721</a></dd></div>
-            <div><dt>WhatsApp</dt><dd><a href="https://wa.me/201036945721" rel="noopener">0103 694 5721</a></dd></div>
+            <div class="slip"><dt>Phone</dt><dd><a href="tel:+201036945721">0103 694 5721</a></dd></div>
+            <div class="slip"><dt>WhatsApp</dt><dd><a href="https://wa.me/201036945721" rel="noopener">0103 694 5721</a></dd></div>
           </dl>
         </div>
         <blockquote class="quote" data-rise style="--d:120ms">
@@ -854,7 +892,7 @@ main{position:relative;z-index:1;max-width:1300px;margin:0 auto;padding:clamp(24
     }
   }
   /* cascade the rows of every list, so a group arrives in order */
-  var lists = ['.svc-list li','.bg-list li','.filters li'];
+  var lists = ['.svc-list li','.bg-list li','.filters li','.contact dl > div'];
   for(var L=0;L<lists.length;L++){
     var items = document.querySelectorAll(lists[L]);
     for(i=0;i<items.length;i++){
