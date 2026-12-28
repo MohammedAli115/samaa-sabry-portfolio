@@ -20,7 +20,7 @@ try{ if(sessionStorage.getItem('sam-intro')==="1"){document.documentElement.clas
   --desk-1:#f2e9d9; --desk-2:#e4d7c0; --desk-3:#d9caae;
   --paper:#f7f1e5; --paper-under:#efe4d2; --mount:#fffdf8;
   --ink:#2a2521; --ink-soft:#6d6259; --ink-faint:#786c61;
-  --rose:#cf949b; --rose-deep:#ac6d77;
+  --rose:#cf949b; --rose-deep:#ac6d77; --rose-dark:#8d5560;
   --line:rgba(42,37,33,.14); --line-soft:rgba(42,37,33,.08);
   --serif:'Iowan Old Style','Palatino Linotype',Palatino,'Book Antiqua','URW Palladio L',Georgia,'Noto Naskh Arabic','Geeza Pro','Times New Roman',serif;
   --sans:ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,'Noto Sans Arabic',Tahoma,Arial,sans-serif;
@@ -161,11 +161,14 @@ html.intro-lock{overflow:hidden}
 .brand-stamp svg{display:block;width:22px;height:22px;fill:var(--rose-deep);transition:fill .4s var(--ease)}
 .brand:hover .brand-stamp{transform:rotate(0deg) scale(1.05);box-shadow:0 2px 0 rgba(58,44,34,.06),0 12px 18px -11px rgba(58,44,34,.65)}
 .brand:hover .brand-stamp svg{fill:var(--rose)}
-.brand-lock{display:flex;flex-direction:column;gap:6px;min-width:0}
-.brand-lock b{font:400 1.06rem/1 var(--ar);letter-spacing:0;color:var(--ink);white-space:nowrap}
+.brand-lock{display:flex;flex-direction:column;gap:3px;min-width:0}
+.brand-lock b{
+  font:400 1.62rem/.88 var(--serif);letter-spacing:.12em;text-transform:uppercase;
+  color:var(--rose-deep);white-space:nowrap;
+}
 .brand-lock i{
-  font:600 7.6px/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;font-style:normal;
-  color:var(--ink-faint);white-space:nowrap;margin-right:-.3em;
+  font:600 9px/1 var(--sans);letter-spacing:.5em;text-transform:uppercase;font-style:normal;
+  color:var(--ink-soft);white-space:nowrap;margin-right:-.46em;
 }
 .nav-links{display:flex;align-items:center;justify-content:center;gap:clamp(8px,1.7vw,28px);margin:0;padding:0;list-style:none}
 .nav-links a{
@@ -187,18 +190,23 @@ html.intro-lock{overflow:hidden}
 .nav-cta{
   position:relative;align-self:stretch;display:flex;align-items:center;gap:11px;
   margin-bottom:-12px;padding:0 clamp(14px,1.8vw,22px) 12px;text-decoration:none;
-  background:var(--ink);color:var(--paper);
+  background:var(--rose);color:var(--ink);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35);
   clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 9px),0 100%);
   transition:background .32s var(--ease);
 }
 .nav-cta .lock{display:flex;flex-direction:column;gap:5px}
-.nav-cta b{font:400 .98rem/1 var(--ar);letter-spacing:0;white-space:nowrap}
+.nav-cta b{
+  font:600 10.2px/1 var(--sans);letter-spacing:.17em;text-transform:uppercase;
+  white-space:nowrap;margin-right:-.17em;
+}
 .nav-cta i{
   font:600 6.8px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;font-style:normal;
-  color:rgba(247,241,229,.66);white-space:nowrap;margin-right:-.24em;
+  color:rgba(42,37,33,.62);white-space:nowrap;margin-right:-.24em;
 }
 .nav-cta svg{display:block;width:13px;height:13px;flex:none;transition:transform .32s var(--ease)}
-.nav-cta:hover,.nav-cta:focus-visible{background:var(--rose-deep)}
+.nav-cta:hover,.nav-cta:focus-visible{background:var(--rose-deep);color:var(--paper)}
+.nav-cta:hover i,.nav-cta:focus-visible i{color:rgba(247,241,229,.74)}
 .nav-cta:hover svg{transform:translateY(3px)}
 .nav-toggle{
   display:none;width:44px;height:44px;margin-right:-8px;padding:0;border:0;background:none;
@@ -322,33 +330,37 @@ main{position:relative;z-index:1;max-width:1300px;margin:0 auto;padding:clamp(24
 }
 .btn{
   display:inline-flex;align-items:center;gap:12px;position:relative;
-  text-decoration:none;color:var(--paper);background:var(--ink);
+  text-decoration:none;color:var(--ink);background:var(--rose);
   padding:15px 22px;border-radius:2px;
-  box-shadow:0 2px 0 rgba(58,44,34,.22),0 12px 20px -14px rgba(58,44,34,.6);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 2px 0 rgba(172,109,119,.4),0 12px 20px -14px rgba(172,109,119,.75);
   transition:transform .3s var(--ease),background .3s var(--ease),box-shadow .3s var(--ease);
 }
 .btn .lock{display:flex;flex-direction:column;gap:6px}
-.btn b{font:400 1.05rem/1 var(--ar);letter-spacing:0;white-space:nowrap}
+.btn b{
+  font:600 .96rem/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;
+  white-space:nowrap;margin-right:-.1em;
+}
 .btn i{
   font:600 7.4px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;font-style:normal;
-  color:rgba(247,241,229,.66);white-space:nowrap;margin-right:-.24em;
+  color:rgba(42,37,33,.6);white-space:nowrap;margin-right:-.24em;
 }
 .btn svg{flex:none;transition:transform .35s var(--ease)}
 .btn:hover,.btn:focus-visible{
-  background:var(--rose-deep);transform:translateY(-2px);
+  background:var(--rose-deep);color:var(--paper);transform:translateY(-2px);
   box-shadow:0 3px 0 rgba(58,44,34,.18),0 20px 26px -16px rgba(58,44,34,.62);
 }
+.btn:hover i,.btn:focus-visible i{color:rgba(247,241,229,.74)}
 .btn:hover svg{transform:translateY(3px)}
 .btn-lg{padding:20px 28px;gap:15px}
-.btn-lg b{font-size:1.26rem}
+.btn-lg b{font-size:1.08rem}
 .btn-lg i{font-size:8.2px}
 .btn-lg svg{width:21px;height:21px}
 .btn-ghost{
-  background:transparent;color:var(--ink);
-  box-shadow:inset 0 0 0 1.5px var(--ink),0 2px 0 rgba(58,44,34,.1);
+  background:transparent;color:var(--rose-dark);
+  box-shadow:inset 0 0 0 1.5px var(--rose-dark),0 2px 0 rgba(58,44,34,.1);
 }
-.btn-ghost i{color:var(--ink-faint)}
-.btn-ghost:hover,.btn-ghost:focus-visible{background:var(--ink);color:var(--paper);box-shadow:0 3px 0 rgba(58,44,34,.18),0 20px 26px -16px rgba(58,44,34,.5)}
+.btn-ghost i{color:var(--rose-dark)}
+.btn-ghost:hover,.btn-ghost:focus-visible{background:var(--rose-deep);color:var(--paper);box-shadow:0 3px 0 rgba(58,44,34,.18),0 20px 26px -16px rgba(58,44,34,.5)}
 .btn-ghost:hover i,.btn-ghost:focus-visible i{color:rgba(247,241,229,.66)}
 .hero-cue{margin-left:auto;align-self:center}
 .hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin:0}
@@ -460,7 +472,7 @@ main{position:relative;z-index:1;max-width:1300px;margin:0 auto;padding:clamp(24
   transition:background .25s var(--ease),color .25s var(--ease),border-color .25s var(--ease),transform .25s var(--ease);
 }
 .chip:hover{border-color:var(--rose);color:var(--ink);transform:translateY(-1px)}
-.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.chip[aria-pressed="true"]{background:var(--rose-deep);border-color:var(--rose-deep);color:var(--paper)}
 .count{font:600 9.5px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--ink-faint)}
 .grid{columns:2;column-gap:clamp(18px,2.6vw,34px);margin-top:clamp(22px,3vw,34px)}
 .card{
@@ -486,7 +498,7 @@ main{position:relative;z-index:1;max-width:1300px;margin:0 auto;padding:clamp(24
   padding:12px 4px 13px;
 }
 .card figcaption::before{
-  content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--line);
+  content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--rose);
   transform:scaleX(0);transform-origin:0 50%;
   transition:transform 1s var(--ease) .12s;
 }
@@ -494,7 +506,7 @@ main{position:relative;z-index:1;max-width:1300px;margin:0 auto;padding:clamp(24
 .card h3{font-size:1.02rem}
 .card .cat{
   font:600 8.5px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;
-  color:var(--ink-faint);text-align:right;flex:none;max-width:46%;
+  color:var(--rose-deep);text-align:right;flex:none;max-width:46%;
 }
 .grid[data-filter="brand-identity"] .card:not([data-cats~="brand-identity"]),
 .grid[data-filter="logo"] .card:not([data-cats~="logo"]),
@@ -545,7 +557,7 @@ main{position:relative;z-index:1;max-width:1300px;margin:0 auto;padding:clamp(24
 .foot-top{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:center;justify-content:space-between}
 .foot-brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
 .foot-brand svg{flex:none;display:block;width:26px;height:26px}
-.foot-brand b{display:block;font:600 12px/1 var(--sans);letter-spacing:.26em;margin-right:-.26em;text-transform:uppercase}
+.foot-brand b{display:block;font:400 15px/1 var(--serif);letter-spacing:.2em;margin-right:-.2em;text-transform:uppercase;color:var(--rose)}
 .foot-brand i{display:block;font:400 9px/1 var(--sans);letter-spacing:.2em;margin-right:-.2em;font-style:normal;text-transform:uppercase;color:#b3a48f;margin-top:6px}
 .foot-nav{display:flex;flex-wrap:wrap;gap:10px 26px}
 .foot-nav a{
@@ -634,7 +646,7 @@ main{position:relative;z-index:1;max-width:1300px;margin:0 auto;padding:clamp(24
 }
 .stamp::before{content:"";position:absolute;inset:5px;border:1px dashed rgba(172,109,119,.5)}
 .stamp svg{display:block;width:26px;height:26px;fill:var(--rose-deep)}
-.stamp i{font:600 6.4px/1.55 var(--sans);letter-spacing:.16em;font-style:normal;text-align:center;color:var(--ink-soft)}
+.stamp i{font:600 7.4px/1.7 var(--sans);letter-spacing:.2em;font-style:normal;text-align:center;color:var(--rose-deep)}
 
 /* a last nudge to write, right after the work */
 .proj-cta{
@@ -685,13 +697,13 @@ main{position:relative;z-index:1;max-width:1300px;margin:0 auto;padding:clamp(24
   .nav-links i{font-size:8px}
   .nav-toggle{display:block}
   .nav-cta{align-self:center;margin-bottom:0;padding:0 14px;height:42px;clip-path:none;border-radius:2px}
-  .nav-cta b{font-size:.92rem}
+  .nav-cta b{font-size:9.4px}
   .nav-cta i{display:none}
   .nav-cta svg{width:11px;height:11px}
   .brand-stamp{width:36px;height:36px}
   .brand-stamp svg{width:19px;height:19px}
-  .brand-lock i{display:none}
-  .brand-lock b{font-size:1rem}
+  .brand-lock i{display:block;font-size:7.8px;letter-spacing:.4em;margin-right:-.4em}
+  .brand-lock b{font-size:1.18rem}
   .intro-sheet{width:min(84vw,470px,60vh)}
   .grid{columns:1}
   .hero{--rot:-.35deg}
@@ -758,13 +770,10 @@ main{position:relative;z-index:1;max-width:1300px;margin:0 auto;padding:clamp(24
 <div class="nav-sentinel" id="sentinel"></div>
 
 <header class="nav" id="nav">
-  <a class="brand" href="#top" aria-label="سما صبري — Sam Designs, home">
-    <span class="brand-stamp" aria-hidden="true">
-      <svg viewBox="0 0 64 64"><path d="M32 3 Q34.2 29.8 61 32 Q34.2 34.2 32 61 Q29.8 34.2 3 32 Q29.8 29.8 32 3 Z"/></svg>
-    </span>
+  <a class="brand" href="#top" aria-label="Sam Designs, home">
     <span class="brand-lock">
-      <b lang="ar" dir="rtl">سما صبري</b>
-      <i>Sam Designs</i>
+      <b>Sam</b>
+      <i>Designs</i>
     </span>
   </a>
   <ul class="nav-links" id="navMenu">
@@ -773,7 +782,7 @@ main{position:relative;z-index:1;max-width:1300px;margin:0 auto;padding:clamp(24
     <li><a href="#projects"><b lang="ar" dir="rtl">أعمالي</b><i>Projects</i></a></li>
   </ul>
   <a class="nav-cta" href="#contact">
-    <span class="lock"><b lang="ar" dir="rtl">تواصل معي</b><i>Contact me</i></span>
+    <span class="lock"><b>Start a project</b></span>
     <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v9M2.2 6.4 6 10.2l3.8-3.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </a>
   <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Menu">
@@ -1002,7 +1011,7 @@ main{position:relative;z-index:1;max-width:1300px;margin:0 auto;padding:clamp(24
       <div class="proj-cta slip" data-rise>
         <p class="proj-cta-l"><b lang="ar" dir="rtl">عندك مشروع؟</b><i>Have a project in mind?</i></p>
         <a class="btn" href="#contact">
-          <span class="lock"><b lang="ar" dir="rtl">تواصل معي</b><i>Let&rsquo;s talk</i></span>
+          <span class="lock"><b>Start a project</b></span>
           <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v9M2.2 6.4 6 10.2l3.8-3.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
       </div>
@@ -1022,11 +1031,11 @@ main{position:relative;z-index:1;max-width:1300px;margin:0 auto;padding:clamp(24
           <p class="cta-row">
             <a class="btn btn-lg" href="https://wa.me/201036945721" rel="noopener">
               <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.87 9.87 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2Zm5.8 14.03c-.24.68-1.42 1.3-1.96 1.35-.54.05-1.04.24-3.5-.73-2.96-1.17-4.82-4.23-4.97-4.43-.14-.2-1.17-1.56-1.17-2.98 0-1.42.75-2.11 1.01-2.4.27-.29.58-.36.78-.36.2 0 .39 0 .56.01.19.01.43-.07.67.51.24.58.83 2.01.9 2.15.07.15.12.32.02.51-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.14-.3.3-.13.59.17.29.75 1.24 1.61 2.01 1.11.99 2.04 1.3 2.33 1.44.29.15.46.12.63-.07.17-.2.73-.85.93-1.14.19-.29.39-.24.65-.14.27.1 1.7.8 1.99.95.29.15.48.22.55.34.07.12.07.7-.17 1.38Z"/></svg>
-              <span class="lock"><b lang="ar" dir="rtl">تواصل معي</b><i>WhatsApp</i></span>
+              <span class="lock"><b>Start a project</b><i>WhatsApp</i></span>
             </a>
             <a class="btn btn-lg btn-ghost" href="mailto:samaa.sabrydesigns@gmail.com">
               <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="4.5" width="19" height="15" rx="1.5"/><path d="M3 6l9 7 9-7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              <span class="lock"><b lang="ar" dir="rtl">البريد الإلكتروني</b><i>Email me</i></span>
+              <span class="lock"><b>Email me</b><i>Gmail</i></span>
             </a>
           </p>
           <p class="contact-mail"><a class="mail" href="mailto:samaa.sabrydesigns@gmail.com">samaa.sabrydesigns@gmail.com</a></p>
@@ -1039,7 +1048,6 @@ main{position:relative;z-index:1;max-width:1300px;margin:0 auto;padding:clamp(24
             Every design has a story, and behind every work I create is a unique message and a signature like no other. I don&rsquo;t just design, I build a vision.
           </blockquote>
           <span class="stamp" aria-hidden="true">
-            <svg viewBox="0 0 64 64"><path d="M32 3 Q34.2 29.8 61 32 Q34.2 34.2 32 61 Q29.8 34.2 3 32 Q29.8 29.8 32 3 Z"/></svg>
             <i>SAM<br>DESIGNS</i>
           </span>
         </div>
@@ -1053,7 +1061,6 @@ main{position:relative;z-index:1;max-width:1300px;margin:0 auto;padding:clamp(24
   <div class="foot-in">
     <div class="foot-top">
       <a class="foot-brand" href="#top" aria-label="Sam Designs, back to the top">
-        <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 3 Q34.2 29.8 61 32 Q34.2 34.2 32 61 Q29.8 34.2 3 32 Q29.8 29.8 32 3 Z" fill="#cf949b"/></svg>
         <div><b>Sam Designs</b><i>Samaa Sabry &middot; strategic graphic designer</i></div>
       </a>
       <nav class="foot-nav" aria-label="Footer">
